@@ -21,4 +21,9 @@ response = client.chat.completions.create(
     }
 ],
 )
+if not response.usage:
+    raise RuntimeError("API response appears to be malformed")
+
+print("Prompt tokens:", response.usage.prompt_tokens)
+print("Response tokens:", response.usage.completion_tokens)
 print(response.choices[0].message.content)
